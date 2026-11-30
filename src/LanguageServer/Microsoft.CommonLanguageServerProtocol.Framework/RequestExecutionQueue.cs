@@ -15,6 +15,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.Threading;
+using Roslyn.Utilities;
 using StreamJsonRpc.Protocol;
 
 namespace Microsoft.CommonLanguageServerProtocol.Framework;
@@ -63,8 +64,8 @@ internal class RequestExecutionQueue<TRequestContext> : IRequestExecutionQueue<T
         CancellationTokenSource? currentWorkCts,
         CancellationToken cancellationToken);
 
-    private static readonly MethodInfo s_processQueueCoreAsync = typeof(RequestExecutionQueue<TRequestContext>)
-        .GetMethod(nameof(RequestExecutionQueue<>.ProcessQueueCoreAsync), BindingFlags.NonPublic | BindingFlags.Instance)!;
+    private static readonly MethodInfo? s_processQueueCoreAsync = typeof(RequestExecutionQueue<TRequestContext>)
+        .GetMethod(nameof(RequestExecutionQueue<>.ProcessQueueCoreAsync), BindingFlags.NonPublic | BindingFlags.Instance);
 
     protected readonly ILspLogger _logger;
     protected readonly AbstractHandlerProvider _handlerProvider;
@@ -121,6 +122,7 @@ internal class RequestExecutionQueue<TRequestContext> : IRequestExecutionQueue<T
                             ? typeRefResolver.Resolve(responseTypeRef) ?? noValueType
                             : noValueType;
 
+                    RoslynDebug.Assert(s_processQueueCoreAsync is not null);
                     var method = s_processQueueCoreAsync.MakeGenericMethod(requestType, responseType);
                     var processQueueCoreAsync = (ProcessQueueCoreAsyncDelegate)method.CreateDelegate(typeof(ProcessQueueCoreAsyncDelegate), this);
                     var handler = handlerProvider.GetMethodHandler(metadata.MethodName, metadata.RequestTypeRef, metadata.ResponseTypeRef, metadata.Language);

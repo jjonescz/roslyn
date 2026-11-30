@@ -10,6 +10,7 @@ using Microsoft.CodeAnalysis.CodeGeneration;
 using Microsoft.CodeAnalysis.Editing;
 using Microsoft.CodeAnalysis.PooledObjects;
 using Microsoft.CodeAnalysis.Simplification;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Shared.Extensions;
 
@@ -438,7 +439,7 @@ internal static partial class SyntaxGeneratorExtensions
 
     private static SyntaxNode CreateNewArgumentNullException(SyntaxGenerator factory, Compilation compilation, IParameterSymbol parameter)
     {
-        var type = compilation.GetTypeByMetadataName(typeof(ArgumentNullException).FullName);
+        var type = compilation.GetTypeByMetadataName(typeof(ArgumentNullException).GetRequiredFullName());
         Contract.ThrowIfNull(type);
         return factory.ObjectCreationExpression(type,
             factory.NameOfExpression(

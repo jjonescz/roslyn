@@ -16,6 +16,7 @@ using Microsoft.CodeAnalysis.CodeFixes.Iterator;
 using Microsoft.CodeAnalysis.CSharp.Extensions;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Shared.Extensions;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.CSharp.CodeFixes.Iterator;
 
@@ -112,8 +113,8 @@ internal sealed class CSharpChangeToIEnumerableCodeFixProvider() : AbstractItera
         [NotNullWhen(true)] out INamedTypeSymbol? ienumerableSymbol,
         [NotNullWhen(true)] out INamedTypeSymbol? ienumerableGenericSymbol)
     {
-        ienumerableSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable).FullName);
-        ienumerableGenericSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable<>).FullName);
+        ienumerableSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable).GetRequiredFullName());
+        ienumerableGenericSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable<>).GetRequiredFullName());
 
         return ienumerableGenericSymbol != null && ienumerableSymbol != null;
     }

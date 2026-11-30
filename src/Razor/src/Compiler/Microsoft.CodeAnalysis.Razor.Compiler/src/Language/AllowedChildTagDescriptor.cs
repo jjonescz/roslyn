@@ -4,6 +4,7 @@
 using System.Collections.Immutable;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Razor.Utilities;
+using Roslyn.Utilities;
 
 namespace Microsoft.AspNetCore.Razor.Language;
 
@@ -39,5 +40,9 @@ public sealed class AllowedChildTagDescriptor : TagHelperObject<AllowedChildTagD
     }
 
     public override string ToString()
-        => DisplayName ?? base.ToString()!;
+    {
+        var displayName = DisplayName ?? base.ToString();
+        RoslynDebug.Assert(displayName is not null);
+        return displayName;
+    }
 }

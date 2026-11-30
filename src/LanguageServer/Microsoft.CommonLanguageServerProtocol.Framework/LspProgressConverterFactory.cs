@@ -13,6 +13,7 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.Threading;
+using Roslyn.Utilities;
 using StreamJsonRpc;
 using StreamJsonRpc.Reflection;
 
@@ -58,7 +59,9 @@ internal sealed class LspProgressConverterFactory : JsonConverterFactory
     public override JsonConverter CreateConverter(Type typeToConvert, JsonSerializerOptions options)
     {
         var valueType = typeToConvert.GetGenericArguments()[0];
-        return (JsonConverter)Activator.CreateInstance(typeof(LspProgressConverter<>).MakeGenericType(valueType), _jsonRpc)!;
+        var converter = (JsonConverter?)Activator.CreateInstance(typeof(LspProgressConverter<>).MakeGenericType(valueType), _jsonRpc);
+        RoslynDebug.Assert(converter is not null);
+        return converter;
     }
 }
 
@@ -132,11 +135,16 @@ internal sealed class LspProgressConverter<T> : JsonConverter<IProgress<T>>
             // them. Note that this is the only failure path: NotifyWithParameterObjectAsync reports errors by
             // returning a faulted task rather than by throwing synchronously.
             notifyTask.ContinueWith(
-                static (task, state) => ((JsonRpc)state!).TraceSource.TraceEvent(
-                    TraceEventType.Error,
-                    (int)JsonRpc.TraceEvents.ProgressNotificationError,
-                    "Failed to send progress update. {0}",
-                    task.Exception!.InnerException ?? task.Exception),
+                static (task, state) =>
+                {
+                    RoslynDebug.Assert(state is not null);
+                    RoslynDebug.Assert(task.Exception is not null);
+                    ((JsonRpc)state).TraceSource.TraceEvent(
+                        TraceEventType.Error,
+                        (int)JsonRpc.TraceEvents.ProgressNotificationError,
+                        "Failed to send progress update. {0}",
+                        task.Exception.InnerException ?? task.Exception);
+                },
                 _jsonRpc,
                 CancellationToken.None,
                 TaskContinuationOptions.OnlyOnFaulted,

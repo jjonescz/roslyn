@@ -14,6 +14,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.PooledObjects;
 using Microsoft.CodeAnalysis.Shared.Extensions;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.CSharp.UseLocalFunction;
 
@@ -61,7 +62,7 @@ internal sealed class CSharpUseLocalFunctionDiagnosticAnalyzer : AbstractBuiltIn
             if (compilation.LanguageVersion() < LanguageVersion.CSharp7)
                 return;
 
-            var expressionType = compilation.GetTypeByMetadataName(typeof(Expression<>).FullName);
+            var expressionType = compilation.GetTypeByMetadataName(typeof(Expression<>).GetRequiredFullName());
 
             // We wrap the SyntaxNodeAction within a CodeBlockStartAction, which allows us to
             // get callbacks for lambda expression nodes, but analyze nodes across the entire code block

@@ -7,7 +7,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Diagnostics;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Collections
 {
@@ -21,8 +21,8 @@ namespace Microsoft.CodeAnalysis.Collections
 
                 internal KeyCollection(ImmutableSegmentedDictionary<TKey, TValue>.Builder dictionary)
                 {
-                    Debug.Assert(dictionary is not null);
-                    _dictionary = dictionary!;
+                    RoslynDebug.Assert(dictionary is not null);
+                    _dictionary = dictionary;
                 }
 
                 public int Count => _dictionary.Count;

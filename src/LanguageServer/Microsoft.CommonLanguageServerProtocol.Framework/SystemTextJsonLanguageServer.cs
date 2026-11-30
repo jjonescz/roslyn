@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Roslyn.Utilities;
 using StreamJsonRpc;
 
 namespace Microsoft.CommonLanguageServerProtocol.Framework;
@@ -75,12 +76,14 @@ internal abstract class SystemTextJsonLanguageServer<TRequestContext>(
         string method,
         SystemTextJsonLanguageServer<TRequestContext> target) : DelegatingEntryPoint(method)
     {
-        private static readonly MethodInfo s_parameterlessEntryPoint = typeof(SystemTextJsonDelegatingEntryPoint).GetMethod(nameof(SystemTextJsonDelegatingEntryPoint.ExecuteRequest0Async), BindingFlags.NonPublic | BindingFlags.Instance)!;
-        private static readonly MethodInfo s_entryPoint = typeof(SystemTextJsonDelegatingEntryPoint).GetMethod(nameof(SystemTextJsonDelegatingEntryPoint.ExecuteRequestAsync), BindingFlags.NonPublic | BindingFlags.Instance)!;
+        private static readonly MethodInfo? s_parameterlessEntryPoint = typeof(SystemTextJsonDelegatingEntryPoint).GetMethod(nameof(SystemTextJsonDelegatingEntryPoint.ExecuteRequest0Async), BindingFlags.NonPublic | BindingFlags.Instance);
+        private static readonly MethodInfo? s_entryPoint = typeof(SystemTextJsonDelegatingEntryPoint).GetMethod(nameof(SystemTextJsonDelegatingEntryPoint.ExecuteRequestAsync), BindingFlags.NonPublic | BindingFlags.Instance);
 
         public override MethodInfo GetEntryPoint(bool hasParameter)
         {
-            return hasParameter ? s_entryPoint : s_parameterlessEntryPoint;
+            var entryPoint = hasParameter ? s_entryPoint : s_parameterlessEntryPoint;
+            RoslynDebug.Assert(entryPoint is not null);
+            return entryPoint;
         }
 
         /// <summary>

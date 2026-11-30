@@ -17,6 +17,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Formatting;
 using Microsoft.CodeAnalysis.Shared.Extensions;
 using Microsoft.CodeAnalysis.Text;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.CSharp.CodeFixes.Iterator;
 
@@ -116,10 +117,10 @@ internal sealed class CSharpAddYieldCodeFixProvider() : AbstractIteratorCodeFixP
 
     private static bool IsCorrectTypeForYieldReturn(ITypeSymbol typeArgument, ITypeSymbol returnExpressionType, ITypeSymbol methodReturnType, SemanticModel model)
     {
-        var ienumerableSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable).FullName);
-        var ienumeratorSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerator).FullName);
-        var ienumerableGenericSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable<>).FullName);
-        var ienumeratorGenericSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerator<>).FullName);
+        var ienumerableSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable).GetRequiredFullName());
+        var ienumeratorSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerator).GetRequiredFullName());
+        var ienumerableGenericSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable<>).GetRequiredFullName());
+        var ienumeratorGenericSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerator<>).GetRequiredFullName());
 
         if (ienumerableGenericSymbol == null ||
             ienumerableSymbol == null ||
@@ -189,8 +190,8 @@ internal sealed class CSharpAddYieldCodeFixProvider() : AbstractIteratorCodeFixP
 
     private static bool IsCorrectTypeForYieldReturn(ITypeSymbol methodReturnType, SemanticModel model)
     {
-        var ienumerableSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable).FullName);
-        var ienumeratorSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerator).FullName);
+        var ienumerableSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerable).GetRequiredFullName());
+        var ienumeratorSymbol = model.Compilation.GetTypeByMetadataName(typeof(IEnumerator).GetRequiredFullName());
 
         if (ienumerableSymbol == null ||
                 ienumeratorSymbol == null)

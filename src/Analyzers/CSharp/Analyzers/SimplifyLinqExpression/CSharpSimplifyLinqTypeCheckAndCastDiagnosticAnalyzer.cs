@@ -10,6 +10,7 @@ using Microsoft.CodeAnalysis.CodeStyle;
 using Microsoft.CodeAnalysis.CSharp.Extensions;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.CSharp.SimplifyLinqExpression;
 
@@ -28,7 +29,7 @@ internal sealed class CSharpSimplifyLinqTypeCheckAndCastDiagnosticAnalyzer()
     {
         context.RegisterCompilationStartAction(context =>
         {
-            var enumerableType = context.Compilation.GetTypeByMetadataName(typeof(Enumerable).FullName);
+            var enumerableType = context.Compilation.GetTypeByMetadataName(typeof(Enumerable).GetRequiredFullName());
             if (enumerableType is null)
                 return;
 

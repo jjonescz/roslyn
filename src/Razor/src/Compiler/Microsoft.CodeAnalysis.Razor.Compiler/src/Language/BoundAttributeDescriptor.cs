@@ -6,6 +6,7 @@ using System.Collections.Immutable;
 using System.Diagnostics;
 using Microsoft.AspNetCore.Razor.Utilities;
 using Microsoft.CodeAnalysis;
+using Roslyn.Utilities;
 
 namespace Microsoft.AspNetCore.Razor.Language;
 
@@ -132,6 +133,8 @@ public sealed class BoundAttributeDescriptor : TagHelperObject<BoundAttributeDes
 
     public override string ToString()
     {
-        return DisplayName ?? base.ToString()!;
+        var displayName = DisplayName ?? base.ToString();
+        RoslynDebug.Assert(displayName is not null);
+        return displayName;
     }
 }

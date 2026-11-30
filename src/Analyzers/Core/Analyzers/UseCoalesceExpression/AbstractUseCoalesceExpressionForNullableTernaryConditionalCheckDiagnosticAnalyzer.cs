@@ -7,6 +7,7 @@ using System.Collections.Immutable;
 using Microsoft.CodeAnalysis.CodeStyle;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Microsoft.CodeAnalysis.LanguageService;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.UseCoalesceExpression;
 
@@ -106,7 +107,7 @@ internal abstract class AbstractUseCoalesceExpressionForNullableTernaryCondition
         // Syntactically this looks like something we can simplify.  Make sure we're 
         // actually looking at something Nullable (and not some type that uses a similar 
         // syntactic pattern).
-        var nullableType = semanticModel.Compilation.GetTypeByMetadataName(typeof(Nullable<>).FullName);
+        var nullableType = semanticModel.Compilation.GetTypeByMetadataName(typeof(Nullable<>).GetRequiredFullName());
         if (nullableType == null)
             return;
 

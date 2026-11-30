@@ -6,6 +6,7 @@
 
 using System.Diagnostics;
 using System.Text;
+using Roslyn.Utilities;
 
 #if DEBUG
 using System.Runtime.CompilerServices;
@@ -31,8 +32,8 @@ namespace Microsoft.CodeAnalysis.PooledObjects
 
         private PooledStringBuilder(ObjectPool<PooledStringBuilder> pool)
         {
-            Debug.Assert(pool != null);
-            _pool = pool!;
+            RoslynDebug.Assert(pool is not null);
+            _pool = pool;
         }
 
         public int Length

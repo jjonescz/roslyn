@@ -18,6 +18,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.CodeAnalysis.Collections.Internal;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Collections
 {
@@ -373,7 +374,9 @@ namespace Microsoft.CodeAnalysis.Collections
 
         private static IEnumerator<T> GetEmptyEnumerator()
         {
-            return LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedHashSet<T>()))!;
+            var enumerator = LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedHashSet<T>()));
+            RoslynDebug.Assert(enumerator is not null);
+            return enumerator;
         }
 
         #endregion

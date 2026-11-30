@@ -12,6 +12,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.ErrorReporting
 {
@@ -81,8 +82,10 @@ namespace Microsoft.CodeAnalysis.ErrorReporting
 
             static void copyHandlerTo(Assembly assembly, ErrorReporterHandler? handler, string handlerName)
             {
-                var targetType = assembly.GetType(typeof(FatalError).FullName!, throwOnError: true)!;
-                var targetHandlerProperty = targetType.GetField(handlerName, BindingFlags.Static | BindingFlags.NonPublic)!;
+                var targetType = assembly.GetType(typeof(FatalError).GetRequiredFullName(), throwOnError: true);
+                RoslynDebug.Assert(targetType is not null);
+                var targetHandlerProperty = targetType.GetField(handlerName, BindingFlags.Static | BindingFlags.NonPublic);
+                RoslynDebug.Assert(targetHandlerProperty is not null);
                 if (handler is not null)
                 {
                     // We need to convert the delegate type to the type in the linked copy since they won't have identity.
@@ -231,7 +234,11 @@ namespace Microsoft.CodeAnalysis.ErrorReporting
 
         public static Task ReportNonFatalErrorAsync(this Task task)
         {
-            _ = task.ContinueWith(p => ReportAndCatchUnlessCanceled(p.Exception!),
+            _ = task.ContinueWith(p =>
+                {
+                    RoslynDebug.Assert(p.Exception is not null);
+                    return ReportAndCatchUnlessCanceled(p.Exception);
+                },
                 CancellationToken.None,
                 TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
                 TaskScheduler.Default);
@@ -241,7 +248,11 @@ namespace Microsoft.CodeAnalysis.ErrorReporting
 
         public static Task ReportNonFatalErrorUnlessCancelledAsync(this Task task, CancellationToken cancellationToken)
         {
-            _ = task.ContinueWith(p => ReportAndCatchUnlessCanceled(p.Exception!, cancellationToken),
+            _ = task.ContinueWith(p =>
+                {
+                    RoslynDebug.Assert(p.Exception is not null);
+                    return ReportAndCatchUnlessCanceled(p.Exception, cancellationToken);
+                },
                 CancellationToken.None,
                 TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
                 TaskScheduler.Default);

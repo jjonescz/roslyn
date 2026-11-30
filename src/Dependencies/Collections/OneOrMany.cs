@@ -12,6 +12,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.PooledObjects;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Collections
 {
@@ -197,10 +198,14 @@ namespace Microsoft.CodeAnalysis.Collections
                 return false;
             }
 
-            Debug.Assert(HasOneItem == other.HasOneItem);
+            if (HasOneItem)
+            {
+                RoslynDebug.Assert(other.HasOneItem);
+                return comparer.Equals(_one, other._one);
+            }
 
-            return HasOneItem ? comparer.Equals(_one, other._one!) :
-                   _many.SequenceEqual(other._many, comparer);
+            Debug.Assert(!other.HasOneItem);
+            return _many.SequenceEqual(other._many, comparer);
         }
 
         public bool SequenceEqual(ImmutableArray<T> other, IEqualityComparer<T>? comparer = null)

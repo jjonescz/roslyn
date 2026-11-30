@@ -164,7 +164,7 @@ internal static class CodeGenerationHelpers
                             }
 
                             return f1.HasConstantValue
-                                ? Comparer<object>.Default.Compare(f1.ConstantValue, f2.ConstantValue!)
+                                ? Comparer<object?>.Default.Compare(f1.ConstantValue, f2.ConstantValue)
                                 : f1.Name.CompareTo(f2.Name);
                         }).ToList();
     }

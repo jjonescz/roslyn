@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using Microsoft.AspNetCore.Razor;
 
 namespace Microsoft.CodeAnalysis.Remote.Razor.Tooltip;
 
@@ -11,22 +12,21 @@ internal static class TypeNameStringResolver
 {
     private static readonly Dictionary<string, string> s_primitiveDisplayTypeNameLookups = new(StringComparer.Ordinal)
     {
-        // These null suppressions are required for the VMR, which builds using v5.0 of Roslyn
-        [typeof(byte).FullName] = "byte",
-        [typeof(sbyte).FullName] = "sbyte",
-        [typeof(int).FullName] = "int",
-        [typeof(uint).FullName] = "uint",
-        [typeof(short).FullName] = "short",
-        [typeof(ushort).FullName] = "ushort",
-        [typeof(long).FullName] = "long",
-        [typeof(ulong).FullName] = "ulong",
-        [typeof(float).FullName] = "float",
-        [typeof(double).FullName] = "double",
-        [typeof(char).FullName] = "char",
-        [typeof(bool).FullName] = "bool",
-        [typeof(object).FullName] = "object",
-        [typeof(string).FullName] = "string",
-        [typeof(decimal).FullName] = "decimal",
+        [typeof(byte).FullName.AssumeNotNull()] = "byte",
+        [typeof(sbyte).FullName.AssumeNotNull()] = "sbyte",
+        [typeof(int).FullName.AssumeNotNull()] = "int",
+        [typeof(uint).FullName.AssumeNotNull()] = "uint",
+        [typeof(short).FullName.AssumeNotNull()] = "short",
+        [typeof(ushort).FullName.AssumeNotNull()] = "ushort",
+        [typeof(long).FullName.AssumeNotNull()] = "long",
+        [typeof(ulong).FullName.AssumeNotNull()] = "ulong",
+        [typeof(float).FullName.AssumeNotNull()] = "float",
+        [typeof(double).FullName.AssumeNotNull()] = "double",
+        [typeof(char).FullName.AssumeNotNull()] = "char",
+        [typeof(bool).FullName.AssumeNotNull()] = "bool",
+        [typeof(object).FullName.AssumeNotNull()] = "object",
+        [typeof(string).FullName.AssumeNotNull()] = "string",
+        [typeof(decimal).FullName.AssumeNotNull()] = "decimal",
     };
 
     public static bool TryGetSimpleName(string typeName, [NotNullWhen(returnValue: true)] out string? resolvedName)

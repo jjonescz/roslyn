@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
+using Roslyn.Utilities;
 
 #if NET
 using System.Numerics;
@@ -64,12 +65,12 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
         internal static void Sort(SegmentedArraySegment<T> keys, Comparison<T> comparer)
         {
-            Debug.Assert(comparer != null, "Check the arguments in the caller!");
+            RoslynDebug.Assert(comparer != null, "Check the arguments in the caller!");
 
             // Add a try block here to detect bogus comparisons
             try
             {
-                IntrospectiveSort(keys, comparer!);
+                IntrospectiveSort(keys, comparer);
             }
             catch (IndexOutOfRangeException)
             {
@@ -131,11 +132,11 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
         internal static void IntrospectiveSort(SegmentedArraySegment<T> keys, Comparison<T> comparer)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             if (keys.Length > 1)
             {
-                IntroSort(keys, 2 * (SegmentedArraySortUtils.Log2((uint)keys.Length) + 1), comparer!);
+                IntroSort(keys, 2 * (SegmentedArraySortUtils.Log2((uint)keys.Length) + 1), comparer);
             }
         }
 
@@ -146,7 +147,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
         {
             Debug.Assert(keys.Length > 0);
             Debug.Assert(depthLimit >= 0);
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             int partitionSize = keys.Length;
             while (partitionSize > 1)
@@ -156,33 +157,33 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
                     if (partitionSize == 2)
                     {
-                        SwapIfGreater(keys, comparer!, 0, 1);
+                        SwapIfGreater(keys, comparer, 0, 1);
                         return;
                     }
 
                     if (partitionSize == 3)
                     {
-                        SwapIfGreater(keys, comparer!, 0, 1);
-                        SwapIfGreater(keys, comparer!, 0, 2);
-                        SwapIfGreater(keys, comparer!, 1, 2);
+                        SwapIfGreater(keys, comparer, 0, 1);
+                        SwapIfGreater(keys, comparer, 0, 2);
+                        SwapIfGreater(keys, comparer, 1, 2);
                         return;
                     }
 
-                    InsertionSort(keys.Slice(0, partitionSize), comparer!);
+                    InsertionSort(keys.Slice(0, partitionSize), comparer);
                     return;
                 }
 
                 if (depthLimit == 0)
                 {
-                    HeapSort(keys.Slice(0, partitionSize), comparer!);
+                    HeapSort(keys.Slice(0, partitionSize), comparer);
                     return;
                 }
                 depthLimit--;
 
-                int p = PickPivotAndPartition(keys.Slice(0, partitionSize), comparer!);
+                int p = PickPivotAndPartition(keys.Slice(0, partitionSize), comparer);
 
                 // Note we've already partitioned around the pivot and do not have to move the pivot again.
-                IntroSort(keys.Slice(p + 1, partitionSize - (p + 1)), depthLimit, comparer!);
+                IntroSort(keys.Slice(p + 1, partitionSize - (p + 1)), depthLimit, comparer);
                 partitionSize = p;
             }
         }
@@ -190,7 +191,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
         private static int PickPivotAndPartition(SegmentedArraySegment<T> keys, Comparison<T> comparer)
         {
             Debug.Assert(keys.Length >= SegmentedArrayHelper.IntrosortSizeThreshold);
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             int hi = keys.Length - 1;
 
@@ -198,9 +199,9 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
             int middle = hi >> 1;
 
             // Sort lo, mid and hi appropriately, then pick mid as the pivot.
-            SwapIfGreater(keys, comparer!, 0, middle);  // swap the low with the mid point
-            SwapIfGreater(keys, comparer!, 0, hi);   // swap the low with the high
-            SwapIfGreater(keys, comparer!, middle, hi); // swap the middle with the high
+            SwapIfGreater(keys, comparer, 0, middle);  // swap the low with the mid point
+            SwapIfGreater(keys, comparer, 0, hi);   // swap the low with the high
+            SwapIfGreater(keys, comparer, middle, hi); // swap the middle with the high
 
             T pivot = keys[middle];
             Swap(keys, middle, hi - 1);
@@ -208,7 +209,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
             while (left < right)
             {
-                while (comparer!(keys[++left], pivot) < 0)
+                while (comparer(keys[++left], pivot) < 0)
                 {
                     // Intentionally empty
                 }
@@ -234,36 +235,36 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
         private static void HeapSort(SegmentedArraySegment<T> keys, Comparison<T> comparer)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
             Debug.Assert(keys.Length > 0);
 
             int n = keys.Length;
             for (int i = n >> 1; i >= 1; i--)
             {
-                DownHeap(keys, i, n, comparer!);
+                DownHeap(keys, i, n, comparer);
             }
 
             for (int i = n; i > 1; i--)
             {
                 Swap(keys, 0, i - 1);
-                DownHeap(keys, 1, i - 1, comparer!);
+                DownHeap(keys, 1, i - 1, comparer);
             }
         }
 
         private static void DownHeap(SegmentedArraySegment<T> keys, int i, int n, Comparison<T> comparer)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             T d = keys[i - 1];
             while (i <= n >> 1)
             {
                 int child = 2 * i;
-                if (child < n && comparer!(keys[child - 1], keys[child]) < 0)
+                if (child < n && comparer(keys[child - 1], keys[child]) < 0)
                 {
                     child++;
                 }
 
-                if (!(comparer!(d, keys[child - 1]) < 0))
+                if (!(comparer(d, keys[child - 1]) < 0))
                     break;
 
                 keys[i - 1] = keys[child - 1];
@@ -292,7 +293,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
     }
 
     internal static class SegmentedGenericArraySortHelper<T>
-        where T : IComparable<T>
+        where T : IComparable<T?>
     {
         public static void Sort(SegmentedArraySegment<T> keys, IComparer<T>? comparer)
         {
@@ -377,7 +378,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
                 }
                 else
                 {
-                    order = array[i].CompareTo(value!);
+                    order = array[i].CompareTo(value);
                 }
 
                 if (order == 0)
@@ -690,12 +691,12 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
         private static void SwapIfGreaterWithValues(SegmentedArraySegment<TKey> keys, Span<TValue> values, IComparer<TKey> comparer, int i, int j)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
             Debug.Assert(0 <= i && i < keys.Length && i < values.Length);
             Debug.Assert(0 <= j && j < keys.Length && j < values.Length);
             Debug.Assert(i != j);
 
-            if (comparer!.Compare(keys[i], keys[j]) > 0)
+            if (comparer.Compare(keys[i], keys[j]) > 0)
             {
                 TKey key = keys[i];
                 keys[i] = keys[j];
@@ -723,12 +724,12 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
         internal static void IntrospectiveSort(SegmentedArraySegment<TKey> keys, Span<TValue> values, IComparer<TKey> comparer)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
             Debug.Assert(keys.Length == values.Length);
 
             if (keys.Length > 1)
             {
-                IntroSort(keys, values, 2 * (SegmentedArraySortUtils.Log2((uint)keys.Length) + 1), comparer!);
+                IntroSort(keys, values, 2 * (SegmentedArraySortUtils.Log2((uint)keys.Length) + 1), comparer);
             }
         }
 
@@ -737,7 +738,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
             Debug.Assert(keys.Length > 0);
             Debug.Assert(values.Length == keys.Length);
             Debug.Assert(depthLimit >= 0);
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             int partitionSize = keys.Length;
             while (partitionSize > 1)
@@ -747,33 +748,33 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
                     if (partitionSize == 2)
                     {
-                        SwapIfGreaterWithValues(keys, values, comparer!, 0, 1);
+                        SwapIfGreaterWithValues(keys, values, comparer, 0, 1);
                         return;
                     }
 
                     if (partitionSize == 3)
                     {
-                        SwapIfGreaterWithValues(keys, values, comparer!, 0, 1);
-                        SwapIfGreaterWithValues(keys, values, comparer!, 0, 2);
-                        SwapIfGreaterWithValues(keys, values, comparer!, 1, 2);
+                        SwapIfGreaterWithValues(keys, values, comparer, 0, 1);
+                        SwapIfGreaterWithValues(keys, values, comparer, 0, 2);
+                        SwapIfGreaterWithValues(keys, values, comparer, 1, 2);
                         return;
                     }
 
-                    InsertionSort(keys.Slice(0, partitionSize), values.Slice(0, partitionSize), comparer!);
+                    InsertionSort(keys.Slice(0, partitionSize), values.Slice(0, partitionSize), comparer);
                     return;
                 }
 
                 if (depthLimit == 0)
                 {
-                    HeapSort(keys.Slice(0, partitionSize), values.Slice(0, partitionSize), comparer!);
+                    HeapSort(keys.Slice(0, partitionSize), values.Slice(0, partitionSize), comparer);
                     return;
                 }
                 depthLimit--;
 
-                int p = PickPivotAndPartition(keys.Slice(0, partitionSize), values.Slice(0, partitionSize), comparer!);
+                int p = PickPivotAndPartition(keys.Slice(0, partitionSize), values.Slice(0, partitionSize), comparer);
 
                 // Note we've already partitioned around the pivot and do not have to move the pivot again.
-                IntroSort(keys.Slice(p + 1, partitionSize - (p + 1)), values.Slice(p + 1, partitionSize - (p + 1)), depthLimit, comparer!);
+                IntroSort(keys.Slice(p + 1, partitionSize - (p + 1)), values.Slice(p + 1, partitionSize - (p + 1)), depthLimit, comparer);
                 partitionSize = p;
             }
         }
@@ -781,7 +782,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
         private static int PickPivotAndPartition(SegmentedArraySegment<TKey> keys, Span<TValue> values, IComparer<TKey> comparer)
         {
             Debug.Assert(keys.Length >= SegmentedArrayHelper.IntrosortSizeThreshold);
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             int hi = keys.Length - 1;
 
@@ -789,9 +790,9 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
             int middle = hi >> 1;
 
             // Sort lo, mid and hi appropriately, then pick mid as the pivot.
-            SwapIfGreaterWithValues(keys, values, comparer!, 0, middle);  // swap the low with the mid point
-            SwapIfGreaterWithValues(keys, values, comparer!, 0, hi);   // swap the low with the high
-            SwapIfGreaterWithValues(keys, values, comparer!, middle, hi); // swap the middle with the high
+            SwapIfGreaterWithValues(keys, values, comparer, 0, middle);  // swap the low with the mid point
+            SwapIfGreaterWithValues(keys, values, comparer, 0, hi);   // swap the low with the high
+            SwapIfGreaterWithValues(keys, values, comparer, middle, hi); // swap the middle with the high
 
             TKey pivot = keys[middle];
             Swap(keys, values, middle, hi - 1);
@@ -799,7 +800,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
             while (left < right)
             {
-                while (comparer!.Compare(keys[++left], pivot) < 0)
+                while (comparer.Compare(keys[++left], pivot) < 0)
                 {
                     // Intentionally empty
                 }
@@ -825,25 +826,25 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
         private static void HeapSort(SegmentedArraySegment<TKey> keys, Span<TValue> values, IComparer<TKey> comparer)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
             Debug.Assert(keys.Length > 0);
 
             int n = keys.Length;
             for (int i = n >> 1; i >= 1; i--)
             {
-                DownHeap(keys, values, i, n, comparer!);
+                DownHeap(keys, values, i, n, comparer);
             }
 
             for (int i = n; i > 1; i--)
             {
                 Swap(keys, values, 0, i - 1);
-                DownHeap(keys, values, 1, i - 1, comparer!);
+                DownHeap(keys, values, 1, i - 1, comparer);
             }
         }
 
         private static void DownHeap(SegmentedArraySegment<TKey> keys, Span<TValue> values, int i, int n, IComparer<TKey> comparer)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             TKey d = keys[i - 1];
             TValue dValue = values[i - 1];
@@ -851,12 +852,12 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
             while (i <= n >> 1)
             {
                 int child = 2 * i;
-                if (child < n && comparer!.Compare(keys[child - 1], keys[child]) < 0)
+                if (child < n && comparer.Compare(keys[child - 1], keys[child]) < 0)
                 {
                     child++;
                 }
 
-                if (!(comparer!.Compare(d, keys[child - 1]) < 0))
+                if (!(comparer.Compare(d, keys[child - 1]) < 0))
                     break;
 
                 keys[i - 1] = keys[child - 1];
@@ -870,7 +871,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
 
         private static void InsertionSort(SegmentedArraySegment<TKey> keys, Span<TValue> values, IComparer<TKey> comparer)
         {
-            Debug.Assert(comparer != null);
+            RoslynDebug.Assert(comparer != null);
 
             for (int i = 0; i < keys.Length - 1; i++)
             {
@@ -878,7 +879,7 @@ namespace Microsoft.CodeAnalysis.Collections.Internal
                 TValue tValue = values[i + 1];
 
                 int j = i;
-                while (j >= 0 && comparer!.Compare(t, keys[j]) < 0)
+                while (j >= 0 && comparer.Compare(t, keys[j]) < 0)
                 {
                     keys[j + 1] = keys[j];
                     values[j + 1] = values[j];

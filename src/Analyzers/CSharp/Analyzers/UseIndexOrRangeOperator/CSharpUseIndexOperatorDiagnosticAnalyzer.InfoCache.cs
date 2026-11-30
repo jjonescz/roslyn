@@ -11,6 +11,7 @@ using Microsoft.CodeAnalysis.Shared.Extensions;
 namespace Microsoft.CodeAnalysis.CSharp.UseIndexOrRangeOperator;
 
 using static Helpers;
+using Roslyn.Utilities;
 
 internal sealed partial class CSharpUseIndexOperatorDiagnosticAnalyzer
 {
@@ -42,7 +43,7 @@ internal sealed partial class CSharpUseIndexOperatorDiagnosticAnalyzer
 
         public static bool TryCreate(Compilation compilation, [NotNullWhen(true)] out InfoCache? infoCache)
         {
-            var indexType = compilation.GetBestTypeByMetadataName(typeof(Index).FullName);
+            var indexType = compilation.GetBestTypeByMetadataName(typeof(Index).GetRequiredFullName());
             if (indexType == null || !indexType.IsAccessibleWithin(compilation.Assembly))
             {
                 infoCache = null;

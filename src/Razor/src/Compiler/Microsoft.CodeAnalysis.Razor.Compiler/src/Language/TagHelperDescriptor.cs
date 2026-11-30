@@ -8,6 +8,7 @@ using System.Linq;
 using Microsoft.AspNetCore.Razor.PooledObjects;
 using Microsoft.AspNetCore.Razor.Utilities;
 using Microsoft.CodeAnalysis;
+using Roslyn.Utilities;
 
 namespace Microsoft.AspNetCore.Razor.Language;
 
@@ -209,7 +210,9 @@ public sealed class TagHelperDescriptor : TagHelperObject<TagHelperDescriptor>
 
     public override string ToString()
     {
-        return DisplayName ?? base.ToString()!;
+        var displayName = DisplayName ?? base.ToString();
+        RoslynDebug.Assert(displayName is not null);
+        return displayName;
     }
 
     private string GetDebuggerDisplay()

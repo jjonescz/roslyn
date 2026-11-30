@@ -10,6 +10,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.VisualStudio.Threading;
+using Roslyn.Utilities;
 using StreamJsonRpc;
 
 namespace Microsoft.CommonLanguageServerProtocol.Framework;
@@ -58,7 +59,8 @@ internal sealed class QueueItem<TRequestContext>
         _cancellationToken = cancellationToken;
         cancellationToken.Register(static state =>
         {
-            var queueItem = (QueueItem<TRequestContext>)state!;
+            RoslynDebug.Assert(state is not null);
+            var queueItem = (QueueItem<TRequestContext>)state;
             queueItem._completionSource.TrySetCanceled(queueItem._cancellationToken);
         }, this);
 

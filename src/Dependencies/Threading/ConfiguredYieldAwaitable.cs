@@ -8,6 +8,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Threading
 {
@@ -33,7 +34,11 @@ namespace Microsoft.CodeAnalysis.Threading
             : INotifyCompletion, ICriticalNotifyCompletion
         {
             private static readonly WaitCallback s_runContinuation =
-                static continuation => ((Action)continuation!)();
+                static continuation =>
+                {
+                    RoslynDebug.Assert(continuation is not null);
+                    ((Action)continuation)();
+                };
 
             private readonly YieldAwaitable.YieldAwaiter _awaiter;
             private readonly bool _continueOnCapturedContext;

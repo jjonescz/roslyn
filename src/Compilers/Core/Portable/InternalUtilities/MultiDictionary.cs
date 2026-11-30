@@ -151,17 +151,17 @@ namespace Roslyn.Utilities
 
             public ValueSet Add(V v)
             {
-                Debug.Assert(_value != null);
+                RoslynDebug.Assert(_value is not null);
 
                 var set = _value as ImmutableHashSet<V>;
                 if (set == null)
                 {
-                    if (_equalityComparer.Equals((V)_value!, v))
+                    if (_equalityComparer.Equals((V)_value, v))
                     {
                         return this;
                     }
 
-                    set = ImmutableHashSet.Create(_equalityComparer, (V)_value!);
+                    set = ImmutableHashSet.Create(_equalityComparer, (V)_value);
                 }
 
                 return new ValueSet(set.Add(v), _equalityComparer);

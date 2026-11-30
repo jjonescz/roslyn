@@ -19,6 +19,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Threading;
 using Microsoft.CodeAnalysis.Collections.Internal;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Collections
 {
@@ -392,7 +393,9 @@ namespace Microsoft.CodeAnalysis.Collections
 
         private static IEnumerator<KeyValuePair<TKey, TValue>> GetEmptyEnumerator()
         {
-            return LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedDictionary<TKey, TValue>(), Enumerator.KeyValuePair))!;
+            var enumerator = LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedDictionary<TKey, TValue>(), Enumerator.KeyValuePair));
+            RoslynDebug.Assert(enumerator is not null);
+            return enumerator;
         }
 
         private ref TValue FindValue(TKey key)
@@ -444,8 +447,8 @@ namespace Microsoft.CodeAnalysis.Collections
                 }
                 else
                 {
-                    Debug.Assert(comparer is not null);
-                    var hashCode = (uint)comparer!.GetHashCode(key);
+                    RoslynDebug.Assert(comparer is not null);
+                    var hashCode = (uint)comparer.GetHashCode(key);
                     var i = GetBucket(hashCode);
                     var entries = _entries;
                     uint collisionCount = 0;
@@ -1361,7 +1364,9 @@ ReturnNotFound:
 
             private static IEnumerator<TKey> GetEmptyEnumerator()
             {
-                return LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedDictionary<TKey, TValue>()))!;
+                var enumerator = LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedDictionary<TKey, TValue>()));
+                RoslynDebug.Assert(enumerator is not null);
+                return enumerator;
             }
 
             IEnumerator IEnumerable.GetEnumerator()
@@ -1569,7 +1574,9 @@ ReturnNotFound:
 
             private static IEnumerator<TValue> GetEmptyEnumerator()
             {
-                return LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedDictionary<TKey, TValue>()))!;
+                var enumerator = LazyInitializer.EnsureInitialized(ref s_emptyEnumerator, static () => new Enumerator(new SegmentedDictionary<TKey, TValue>()));
+                RoslynDebug.Assert(enumerator is not null);
+                return enumerator;
             }
 
             IEnumerator IEnumerable.GetEnumerator()

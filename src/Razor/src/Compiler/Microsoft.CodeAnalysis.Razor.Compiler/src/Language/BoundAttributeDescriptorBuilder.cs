@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Razor.PooledObjects;
+using Roslyn.Utilities;
 
 namespace Microsoft.AspNetCore.Razor.Language;
 
@@ -15,21 +16,21 @@ public sealed partial class BoundAttributeDescriptorBuilder : TagHelperObjectBui
     // This should never be mutated.
     private static readonly Dictionary<string, string> s_primitiveDisplayTypeNameLookups = new(StringComparer.Ordinal)
     {
-        { typeof(byte).FullName, "byte" },
-        { typeof(sbyte).FullName, "sbyte" },
-        { typeof(int).FullName, "int" },
-        { typeof(uint).FullName, "uint" },
-        { typeof(short).FullName, "short" },
-        { typeof(ushort).FullName, "ushort" },
-        { typeof(long).FullName, "long" },
-        { typeof(ulong).FullName, "ulong" },
-        { typeof(float).FullName, "float" },
-        { typeof(double).FullName, "double" },
-        { typeof(char).FullName, "char" },
-        { typeof(bool).FullName, "bool" },
-        { typeof(object).FullName, "object" },
-        { typeof(string).FullName, "string" },
-        { typeof(decimal).FullName, "decimal" }
+        { typeof(byte).GetRequiredFullName(), "byte" },
+        { typeof(sbyte).GetRequiredFullName(), "sbyte" },
+        { typeof(int).GetRequiredFullName(), "int" },
+        { typeof(uint).GetRequiredFullName(), "uint" },
+        { typeof(short).GetRequiredFullName(), "short" },
+        { typeof(ushort).GetRequiredFullName(), "ushort" },
+        { typeof(long).GetRequiredFullName(), "long" },
+        { typeof(ulong).GetRequiredFullName(), "ulong" },
+        { typeof(float).GetRequiredFullName(), "float" },
+        { typeof(double).GetRequiredFullName(), "double" },
+        { typeof(char).GetRequiredFullName(), "char" },
+        { typeof(bool).GetRequiredFullName(), "bool" },
+        { typeof(object).GetRequiredFullName(), "object" },
+        { typeof(string).GetRequiredFullName(), "string" },
+        { typeof(decimal).GetRequiredFullName(), "decimal" }
     };
 
     [AllowNull]

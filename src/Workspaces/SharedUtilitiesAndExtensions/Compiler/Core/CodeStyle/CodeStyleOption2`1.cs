@@ -238,5 +238,5 @@ internal sealed partial class CodeStyleOption2<T>(T value, NotificationOption2 n
            Equals(option);
 
     public override int GetHashCode()
-        => unchecked((Notification.GetHashCode() * (int)0xA5555529) + EqualityComparer<T>.Default.GetHashCode(Value!));
+        => unchecked((Notification.GetHashCode() * (int)0xA5555529) + (Value is null ? 0 : EqualityComparer<T>.Default.GetHashCode(Value)));
 }

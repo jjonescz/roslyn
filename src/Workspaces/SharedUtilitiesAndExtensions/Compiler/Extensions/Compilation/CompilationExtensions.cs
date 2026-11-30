@@ -21,6 +21,7 @@ using System.Threading.Tasks;
 using Microsoft.CodeAnalysis.PooledObjects;
 using Microsoft.CodeAnalysis.Shared.Extensions;
 using Microsoft.CodeAnalysis.Shared.Utilities;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis;
 
@@ -76,34 +77,34 @@ internal static class CompilationExtensions
     }
 
     public static INamedTypeSymbol? ArgumentExceptionType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ArgumentException).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ArgumentException).GetRequiredFullName());
 
     public static INamedTypeSymbol? ArgumentNullExceptionType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ArgumentNullException).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ArgumentNullException).GetRequiredFullName());
 
     public static INamedTypeSymbol? ArgumentOutOfRangeExceptionType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ArgumentOutOfRangeException).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ArgumentOutOfRangeException).GetRequiredFullName());
 
     public static INamedTypeSymbol? ArrayType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Array).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Array).GetRequiredFullName());
 
     public static INamedTypeSymbol? AttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Attribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Attribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? BlockingCollectionOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(BlockingCollection<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(BlockingCollection<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? CollectionOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Collection<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Collection<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? ExceptionType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Exception).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Exception).GetRequiredFullName());
 
     public static INamedTypeSymbol? DebuggerDisplayAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(System.Diagnostics.DebuggerDisplayAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(System.Diagnostics.DebuggerDisplayAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? StructLayoutAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(StructLayoutAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(StructLayoutAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? InlineArrayAttributeType(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.Runtime.CompilerServices.InlineArrayAttribute");
@@ -118,40 +119,40 @@ internal static class CompilationExtensions
         => compilation.GetTypeByMetadataName("Microsoft.VisualBasic.HideModuleNameAttribute");
 
     public static INamedTypeSymbol? ThreadStaticAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ThreadStaticAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ThreadStaticAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? FormattableStringType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(FormattableString).FullName);
+        => compilation.GetTypeByMetadataName(typeof(FormattableString).GetRequiredFullName());
 
     public static INamedTypeSymbol? IFormattableType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(IFormattable).FullName);
+        => compilation.GetTypeByMetadataName(typeof(IFormattable).GetRequiredFullName());
 
     public static INamedTypeSymbol? EventArgsType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(EventArgs).FullName);
+        => compilation.GetTypeByMetadataName(typeof(EventArgs).GetRequiredFullName());
 
     public static INamedTypeSymbol? NotImplementedExceptionType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(NotImplementedException).FullName);
+        => compilation.GetTypeByMetadataName(typeof(NotImplementedException).GetRequiredFullName());
 
     public static INamedTypeSymbol? EqualityComparerOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(EqualityComparer<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(EqualityComparer<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? ActionType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Action).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Action).GetRequiredFullName());
 
     public static INamedTypeSymbol? ExpressionOfTType(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.Linq.Expressions.Expression`1");
 
     public static INamedTypeSymbol? EditorBrowsableAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(EditorBrowsableAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(EditorBrowsableAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? EditorBrowsableStateType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(EditorBrowsableState).FullName);
+        => compilation.GetTypeByMetadataName(typeof(EditorBrowsableState).GetRequiredFullName());
 
     public static INamedTypeSymbol? TaskType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Task).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Task).GetRequiredFullName());
 
     public static INamedTypeSymbol? TaskOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Task<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Task<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? ValueTaskType(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.Threading.Tasks.ValueTask");
@@ -160,28 +161,28 @@ internal static class CompilationExtensions
         => compilation.GetTypeByMetadataName("System.Threading.Tasks.ValueTask`1");
 
     public static INamedTypeSymbol? ICollectionOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ICollection<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ICollection<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? IEnumerableType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(System.Collections.IEnumerable).FullName);
+        => compilation.GetTypeByMetadataName(typeof(System.Collections.IEnumerable).GetRequiredFullName());
 
     public static INamedTypeSymbol? IEnumerableOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(IEnumerable<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(IEnumerable<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? IEnumeratorOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(IEnumerator<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(IEnumerator<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? IListOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(IList<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(IList<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? IReadOnlyListOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(IReadOnlyList<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(IReadOnlyList<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? ISetOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ISet<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ISet<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? IReadOnlySetOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(IReadOnlySet<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(IReadOnlySet<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? IAsyncEnumerableOfTType(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.Collections.Generic.IAsyncEnumerable`1");
@@ -190,64 +191,64 @@ internal static class CompilationExtensions
         => compilation.GetTypeByMetadataName("System.Collections.Generic.IAsyncEnumerator`1");
 
     public static INamedTypeSymbol? ImmutableArrayOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ImmutableArray<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ImmutableArray<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? SerializableAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(SerializableAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(SerializableAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? CoClassType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(CoClassAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(CoClassAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? ComAliasNameAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ComAliasNameAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ComAliasNameAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? SuppressMessageAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(SuppressMessageAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(SuppressMessageAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? TupleElementNamesAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(TupleElementNamesAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(TupleElementNamesAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? NativeIntegerAttributeType(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.Runtime.CompilerServices.NativeIntegerAttribute");
 
     public static INamedTypeSymbol? DynamicAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(DynamicAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(DynamicAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? LazyOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Lazy<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Lazy<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? ISerializableType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ISerializable).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ISerializable).GetRequiredFullName());
 
     public static INamedTypeSymbol? SerializationInfoType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(SerializationInfo).FullName);
+        => compilation.GetTypeByMetadataName(typeof(SerializationInfo).GetRequiredFullName());
 
     public static INamedTypeSymbol? StreamingContextType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(StreamingContext).FullName);
+        => compilation.GetTypeByMetadataName(typeof(StreamingContext).GetRequiredFullName());
 
     public static INamedTypeSymbol? OnDeserializingAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(OnDeserializingAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(OnDeserializingAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? OnDeserializedAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(OnDeserializedAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(OnDeserializedAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? OnSerializingAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(OnSerializingAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(OnSerializingAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? OnSerializedAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(OnSerializedAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(OnSerializedAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? ComRegisterFunctionAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ComRegisterFunctionAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ComRegisterFunctionAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? ComUnregisterFunctionAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ComUnregisterFunctionAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ComUnregisterFunctionAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? ConditionalAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ConditionalAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ConditionalAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? ObsoleteAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ObsoleteAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ObsoleteAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? SystemCompositionImportingConstructorAttribute(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.Composition.ImportingConstructorAttribute");
@@ -256,49 +257,49 @@ internal static class CompilationExtensions
         => compilation.GetTypeByMetadataName("System.ComponentModel.Composition.ImportingConstructorAttribute");
 
     public static INamedTypeSymbol? SystemIDisposableType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(IDisposable).FullName);
+        => compilation.GetTypeByMetadataName(typeof(IDisposable).GetRequiredFullName());
 
     public static INamedTypeSymbol? NotNullAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(NotNullAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(NotNullAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? MaybeNullAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(MaybeNullAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(MaybeNullAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? MaybeNullWhenAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(MaybeNullWhenAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(MaybeNullWhenAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? AllowNullAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(AllowNullAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(AllowNullAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? DisallowNullAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(DisallowNullAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(DisallowNullAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? DataMemberAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(DataMemberAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(DataMemberAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? DataContractAttribute(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(DataContractAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(DataContractAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? AsyncMethodBuilderAttribute(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.Runtime.CompilerServices.AsyncMethodBuilderAttribute");
 
     public static INamedTypeSymbol? CancellationTokenType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(CancellationToken).FullName);
+        => compilation.GetTypeByMetadataName(typeof(CancellationToken).GetRequiredFullName());
 
     public static INamedTypeSymbol? ValueTupleType(this Compilation compilation, int arity)
         => compilation.GetTypeByMetadataName($"System.ValueTuple`{arity}");
 
     public static INamedTypeSymbol? ListOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(List<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(List<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? ReadOnlySpanOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(ReadOnlySpan<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(ReadOnlySpan<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? SpanOfTType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(Span<>).FullName);
+        => compilation.GetTypeByMetadataName(typeof(Span<>).GetRequiredFullName());
 
     public static INamedTypeSymbol? InterpolatedStringHandlerAttributeType(this Compilation compilation)
-        => compilation.GetTypeByMetadataName(typeof(InterpolatedStringHandlerAttribute).FullName);
+        => compilation.GetTypeByMetadataName(typeof(InterpolatedStringHandlerAttribute).GetRequiredFullName());
 
     public static INamedTypeSymbol? DateOnlyType(this Compilation compilation)
         => compilation.GetTypeByMetadataName("System.DateOnly");

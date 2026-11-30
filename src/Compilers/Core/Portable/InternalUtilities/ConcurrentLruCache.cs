@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.InternalUtilities
 {
@@ -101,8 +102,9 @@ namespace Microsoft.CodeAnalysis.InternalUtilities
         {
             Debug.Assert(_capacity > 0);
             var lastNode = _nodeList.Last;
-            _nodeList.Remove(lastNode!);
-            _cache.Remove(lastNode!.Value);
+            RoslynDebug.Assert(lastNode is not null);
+            _nodeList.Remove(lastNode);
+            _cache.Remove(lastNode.Value);
         }
 
         private void UnsafeAddNodeToTop(K key, V value)

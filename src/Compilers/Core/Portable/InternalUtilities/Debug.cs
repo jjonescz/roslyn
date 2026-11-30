@@ -12,17 +12,8 @@ using System.Text;
 
 namespace Roslyn.Utilities
 {
-    internal static class RoslynDebug
+    internal static partial class RoslynDebug
     {
-        /// <inheritdoc cref="Debug.Assert(bool)"/>
-        [Conditional("DEBUG")]
-        public static void Assert([DoesNotReturnIf(false)] bool condition) => Debug.Assert(condition);
-
-        /// <inheritdoc cref="Debug.Assert(bool, string)"/>
-        [Conditional("DEBUG")]
-        public static void Assert([DoesNotReturnIf(false)] bool condition, string message)
-            => Debug.Assert(condition, message);
-
         /// <inheritdoc cref="Debug.Assert(bool, string)"/>
         [Conditional("DEBUG")]
         public static void Assert([DoesNotReturnIf(false)] bool condition, [InterpolatedStringHandlerArgument(nameof(condition))] ref AssertInterpolatedStringHandler message)
@@ -31,12 +22,6 @@ namespace Roslyn.Utilities
             {
                 Debug.Fail(message.ToStringAndClear());
             }
-        }
-
-        [Conditional("DEBUG")]
-        public static void AssertNotNull<T>([NotNull] T value)
-        {
-            Assert(value is object, "Unexpected null reference");
         }
 
         /// <summary>

@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Razor.Language.Components;
 using Microsoft.AspNetCore.Razor.Language.TagHelpers.Producers;
 using Microsoft.AspNetCore.Razor.PooledObjects;
 using Microsoft.CodeAnalysis.Razor.Compiler.CSharp;
+using Roslyn.Utilities;
 
 namespace Microsoft.CodeAnalysis.Razor;
 
@@ -59,7 +60,7 @@ internal sealed class DefaultTagHelperDescriptorFactory(Compilation compilation,
             return false;
         }
 
-        if (!symbol.TryGetAttribute(typeof(EditorBrowsableAttribute).FullName, out var editorBrowsableAttribute))
+        if (!symbol.TryGetAttribute(typeof(EditorBrowsableAttribute).GetRequiredFullName(), out var editorBrowsableAttribute))
         {
             return false;
         }
