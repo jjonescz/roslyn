@@ -10,6 +10,10 @@ MSBuild project graph in a sandbox with an action cache. Outputs use the regular
 artifacts\buildxl (or artifacts\buildxl-runs\<OutputId>), so they never mix with eng\build.ps1 outputs and
 eng\buildxl\run-unit-tests.ps1 can run RunTests against them. Pass -Engine MSBuild to build the same graph with the
 same properties using plain MSBuild for comparison.
+
+.PARAMETER DisableSourceControlMetadata
+Disables SourceLink and source-control queries for cross-commit cache experiments. Do not use these outputs
+as substitutes for CI artifacts that need commit-specific source information.
 #>
 
 [CmdletBinding(PositionalBinding = $false)]
@@ -26,6 +30,7 @@ param(
   [int] $Jobs = [Math]::Min(128, [Environment]::ProcessorCount),
   [switch] $WarnAsError,
   [switch] $CI,
+  [switch] $DisableSourceControlMetadata,
   [switch] $PrepareOnly,
   [switch] $SkipRestore,
   [switch] $NoJournal
@@ -238,6 +243,10 @@ try {
   if ($CI) {
     # Matches -skipDocumentation in the Windows CI build legs.
     $properties.GenerateDocumentationFile = 'false'
+  }
+  if ($DisableSourceControlMetadata) {
+    $properties.EnableSourceLink = 'false'
+    $properties.EnableSourceControlManagerQueries = 'false'
   }
   foreach ($property in $properties.GetEnumerator()) {
     if ("$($property.Key)$($property.Value)" -match '[=|]') {
